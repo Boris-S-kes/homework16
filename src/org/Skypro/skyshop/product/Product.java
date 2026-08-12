@@ -1,6 +1,7 @@
 package org.Skypro.Skyshop.product;
 
 
+
 public abstract class Product {
      private final String name;
 
