@@ -1,8 +1,9 @@
 package org.Skypro.Skyshop.product;
 
 
+import org.Skypro.Skyshop.Search.Searchable;
 
-public abstract class Product {
+public abstract class Product implements Searchable {
      private final String name;
 
     public Product(String name) {
@@ -20,6 +21,21 @@ public abstract class Product {
 
     @Override
     public abstract String toString();
+
+@Override
+public String getSearchTerm() {
+    return getName();
+}
+@Override
+    public String getContentType() {
+    return "PRODUCT";
+}
+@Override
+    public String getStringRepresentation() {
+    return Searchable.super.getStringRepresentation();
+
+}
+
 }
 
 
