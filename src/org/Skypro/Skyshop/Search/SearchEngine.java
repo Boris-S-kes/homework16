@@ -35,8 +35,42 @@ public class SearchEngine {
         }
         return results;
     }
-}
 
+
+public Searchable findBestMatch(String search) throws BestResultNotFound {
+    if (search == null || search.isBlank()) {
+        throw new BestResultNotFound("по вашему запросу" + search + "ничего не найдено");
+    }
+
+
+        Searchable bestResult = null;
+        int maxCount = 0;
+        for (Searchable item: searchableItems) {
+            int count = 0;
+            int index = 0;
+            int indexString = search.indexOf(search, index);
+            while (indexString != -1) {
+                count++;
+                index = indexString + search.length();
+                indexString = search.indexOf(search, index);
+            }
+            if (count > maxCount) {
+                maxCount = count;
+                bestResult = item;
+            }
+        }
+        if (bestResult == null) {
+            throw new BestResultNotFound(search);
+        }
+        return bestResult;
+        }
+
+
+
+
+
+
+}
 
 
 
