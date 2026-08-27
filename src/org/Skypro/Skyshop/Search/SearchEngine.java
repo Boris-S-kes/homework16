@@ -36,7 +36,6 @@ public class SearchEngine {
         return results;
     }
 
-
     public Searchable searchBestResult(String search) throws BestResultNotFound {
         if (search == null || search.isBlank()) {
             throw new BestResultNotFound("по вашему запросу" + search + "ничего не найдено");

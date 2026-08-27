@@ -12,6 +12,9 @@ import org.Skypro.Skyshop.product.DiscountedProduct;
 
 import java.util.Arrays;
 
+
+
+
 public class App {
     public static void main(String[] args) {
         ProductBasket basket = new ProductBasket();
@@ -65,46 +68,45 @@ public class App {
         Searchable[] s4 = engine.search("тушенка");
         System.out.println(Arrays.toString(s4));
 
-try {
-new SimpleProduct("печенье",0);
-} catch (IllegalArgumentException e ){
-    System.out.println(e.getMessage());
-    }
-try {
-    new DiscountedProduct("кофе", 0, 0);
-} catch (IllegalArgumentException e) {
-    System.out.println(e.getMessage());
-}
-try {
-    new FixPriceProduct("  ");
-}catch (IllegalArgumentException e) {
-    System.out.println(e.getMessage());
-}
-try {
-    new DiscountedProduct("тушенка", 180, 110);
-}catch (IllegalArgumentException e) {
-    System.out.println(e.getMessage());
-}
+        try {
+            new SimpleProduct("печенье", 0);
+        } catch (IllegalArgumentException e) {
+            System.out.println(e.getMessage());
+        }
+        try {
+            new DiscountedProduct("кофе", 0, 0);
+        } catch (IllegalArgumentException e) {
+            System.out.println(e.getMessage());
+        }
+        try {
+            new FixPriceProduct("  ");
+        } catch (IllegalArgumentException e) {
+            System.out.println(e.getMessage());
+        }
+        try {
+            new DiscountedProduct("тушенка", 180, 110);
+        } catch (IllegalArgumentException e) {
+            System.out.println(e.getMessage());
+        }
         SearchEngine engine1 = new SearchEngine(10);
-Searchable product1 = new SimpleProduct("печенье печенье",369);
-Searchable article1 = new Article("подьем","подьем товара");
-engine.add(product1);
-engine.add(article1);
-try {
-    Searchable best = engine.findBestMatch("подьем");
-    System.out.println("лучший результат");
-    System.out.println(best.getStringRepresentation());
-} catch (BestResultNotFound e) {
-    System.out.println(e.getMessage());
-}
-try {
-    Searchable best1 = engine1.findBestMatch("дверь");
-    System.out.println(best1.getStringRepresentation());
-}catch (BestResultNotFound e) {
-    System.out.println(e.getMessage());
-}
-
-}
+        Searchable product1 = new SimpleProduct("печенье печенье", 369);
+        Searchable article1 = new Article("подьем", "подьем товара");
+        engine.add(product1);
+        engine.add(article1);
+        try {
+            Searchable best = engine.searchBestResult("подьем");
+            System.out.println("лучший результат");
+            System.out.println(best.getStringRepresentation());
+        } catch (BestResultNotFound e) {
+            System.out.println(e.getMessage());
+        }
+        try {
+            Searchable best1 = engine1.searchBestResult("дверь");
+            System.out.println("найденный продукт" + best1);
+        } catch (BestResultNotFound e) {
+            System.out.println(e.getMessage());
+        }
+    }
 }
 
 

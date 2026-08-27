@@ -1,6 +1,5 @@
 package org.Skypro.Skyshop.product;
 
-
 import org.Skypro.Skyshop.Search.Searchable;
 
 public abstract class Product implements Searchable {
@@ -14,6 +13,8 @@ public abstract class Product implements Searchable {
         this.name = name;
 
     }
+
+
 
     public  String getName() {
         return name;
