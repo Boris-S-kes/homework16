@@ -25,6 +25,7 @@ public class App {
         Product sugar = new DiscountedProduct("Сахар", 55, 20);
         Product stew = new DiscountedProduct("тушенка", 180, 30);
 
+
         basket.addProducts(sugar);
 
 

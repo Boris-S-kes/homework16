@@ -1,5 +1,6 @@
 package org.Skypro.Skyshop.product;
 
+
 public class SimpleProduct extends Product {
     private final int price;
 
@@ -15,13 +16,13 @@ public class SimpleProduct extends Product {
     @Override
     public int getPrice() {
         return price;
-
     }
 
     @Override
     public boolean isSpecial() {
         return false;
     }
+
 
     @Override
     public String toString() {

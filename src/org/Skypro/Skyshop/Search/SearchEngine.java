@@ -59,7 +59,6 @@ public class SearchEngine {
             if (count > maxCount) {
                 maxCount = count;
                 bestResult = item;
-
             }
             if (bestResult == null) {
                 throw new BestResultNotFound("по вашему запросу" + search + "ничего не найдено");

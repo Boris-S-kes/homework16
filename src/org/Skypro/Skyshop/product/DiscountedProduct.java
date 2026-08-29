@@ -1,7 +1,6 @@
 package org.Skypro.Skyshop.product;
 
 
-
 public class DiscountedProduct extends Product {
     private final int basePrice;
     private final int discount;
