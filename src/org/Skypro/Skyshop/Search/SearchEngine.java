@@ -37,9 +37,7 @@ public class SearchEngine {
     }
 
     public Searchable searchBestResult(String search) throws BestResultNotFound {
-        if (search == null || search.isBlank()) {
-            throw new BestResultNotFound("по вашему запросу" + search + "ничего не найдено");
-        }
+        if (search == null || search.isBlank());
 
 
         Searchable bestResult = null;
@@ -64,7 +62,7 @@ public class SearchEngine {
 
             }
             if (bestResult == null) {
-                throw new BestResultNotFound(search);
+                throw new BestResultNotFound("по вашему запросу" + search + "ничего не найдено");
             }
         }
         return bestResult;

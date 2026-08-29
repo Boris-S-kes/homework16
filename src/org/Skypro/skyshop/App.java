@@ -1,5 +1,7 @@
 package org.Skypro.Skyshop;
 
+
+
 import org.Skypro.Skyshop.Search.BestResultNotFound;
 import org.Skypro.Skyshop.Search.SearchEngine;
 import org.Skypro.Skyshop.Search.Article;
@@ -11,8 +13,6 @@ import org.Skypro.Skyshop.product.FixPriceProduct;
 import org.Skypro.Skyshop.product.DiscountedProduct;
 
 import java.util.Arrays;
-
-
 
 
 public class App {
@@ -100,6 +100,7 @@ public class App {
         } catch (BestResultNotFound e) {
             System.out.println(e.getMessage());
         }
+
         try {
             Searchable best1 = engine1.searchBestResult("дверь");
             System.out.println("найденный продукт" + best1);
