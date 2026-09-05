@@ -11,8 +11,9 @@ import org.Skypro.Skyshop.basket.ProductBasket;
 import org.Skypro.Skyshop.product.SimpleProduct;
 import org.Skypro.Skyshop.product.FixPriceProduct;
 import org.Skypro.Skyshop.product.DiscountedProduct;
+import java.util.List;
 
-import java.util.Arrays;
+
 
 
 public class App {
@@ -47,7 +48,7 @@ public class App {
         Article guarantee = new Article("гарантия", "12 месяцев");
         Article discount = new Article("скидка", "с красным ценником");
 
-        SearchEngine engine = new SearchEngine(15);
+        SearchEngine engine = new SearchEngine();
         engine.add(meat);
         engine.add(milk);
         engine.add(stew);
@@ -60,14 +61,19 @@ public class App {
         engine.add(guarantee);
         engine.add(discount);
 
-        Searchable[] s1 = engine.search("скидка");
-        System.out.println(Arrays.toString(s1));
-        Searchable[] s2 = engine.search("кофе");
-        System.out.println(Arrays.toString(s2));
-        Searchable[] s3 = engine.search("Сахар");
-        System.out.println(Arrays.toString(s3));
-        Searchable[] s4 = engine.search("тушенка");
-        System.out.println(Arrays.toString(s4));
+
+        List<Searchable> r1 = engine.search("молоко");
+        System.out.println(r1);
+
+        List<Searchable> r2 = engine.search("Скидки");
+        System.out.println(r2);
+
+        List<Searchable> r3 = engine.search("доставка");
+        System.out.println(r3);
+
+        List<Searchable> r4 = engine.search("Хлеб");
+        System.out.println(r4);
+
 
         try {
             new SimpleProduct("печенье", 0);
@@ -88,28 +94,58 @@ public class App {
             new DiscountedProduct("тушенка", 180, 110);
         } catch (IllegalArgumentException e) {
             System.out.println(e.getMessage());
+
+            SearchEngine engine1 = new SearchEngine();
+            Searchable product1 = new SimpleProduct("печенье печенье", 369);
+            Searchable article1 = new Article("подьем", "подьем товара");
+            engine.add(product1);
+            engine.add(article1);
+            try {
+                Searchable best = engine.searchBestResult("подьем");
+                System.out.println("лучший результат");
+                System.out.println(best.getStringRepresentation());
+            } catch (BestResultNotFound e1) {
+                System.out.println(e.getMessage());
+            }
+
+
+            try {
+                Searchable best1 = engine1.searchBestResult("дверь");
+                System.out.println("найденный продукт" + best1);
+            } catch (BestResultNotFound e1) {
+                System.out.println(e.getMessage());
+            }
         }
-        SearchEngine engine1 = new SearchEngine(10);
-        Searchable product1 = new SimpleProduct("печенье печенье", 369);
-        Searchable article1 = new Article("подьем", "подьем товара");
-        engine.add(product1);
-        engine.add(article1);
-        try {
-            Searchable best = engine.searchBestResult("подьем");
-            System.out.println("лучший результат");
-            System.out.println(best.getStringRepresentation());
-        } catch (BestResultNotFound e) {
-            System.out.println(e.getMessage());
+        SearchEngine engine2 = new SearchEngine();
+        List<Searchable> results = engine.search("печенье");
+        System.out.println(results);
+        for (Searchable result : results) {
+            System.out.println(result.getStringRepresentation());
         }
 
-        try {
-            Searchable best1 = engine1.searchBestResult("дверь");
-            System.out.println("найденный продукт" + best1);
-        } catch (BestResultNotFound e) {
-            System.out.println(e.getMessage());
+        List<Product> removeProducts = basket.removeByName("тушенка");
+        System.out.println("удаленные продукты");
+        for (Product product : removeProducts) {
+            System.out.println(product);
         }
+        System.out.println("корзина после удаления");
+        basket.printBasketContent();
+
+        List<Product> notRemoveProducts = basket.removeByName("говядина");
+        if (notRemoveProducts.isEmpty()) {
+            System.out.println("список пуст");
+        }
+        System.out.println("корзина после изменений");
+        basket.printBasketContent();
     }
 }
+
+
+
+
+
+
+
 
 
 

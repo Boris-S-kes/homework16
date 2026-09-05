@@ -1,36 +1,30 @@
 package org.Skypro.Skyshop.Search;
 
-public class SearchEngine {
-    public final Searchable[] searchableItems;
+import java.util.LinkedList;
+import java.util.List;
 
-    public SearchEngine(int size) {
-        this.searchableItems = new Searchable[size];
+public class SearchEngine {
+    private final LinkedList <Searchable> items;
+
+    public SearchEngine(){
+        this.items = new LinkedList<>();
     }
+
 
     public void add(Searchable searchable) {
-        for (int i = 0; i < searchableItems.length; i++) {
-            if (searchableItems[i] == null) {
-                searchableItems[i] = searchable;
-                return;
-            }
-        }
+        items.add(searchable);
     }
 
-    public Searchable[] search(String searchString) {
-        Searchable[] results = new Searchable[5];
-        int foundCount = 0;
-        for (Searchable item : searchableItems) {
+    public List <Searchable> search(String searchString) {
+        List<Searchable> results = new LinkedList<>();
+        for (Searchable item : items) {
             if (item == null) {
                 continue;
             }
-            String term = item.getSearchTerm();
-            if (term != null && term.contains(searchString)) {
-                results[foundCount] = item;
-                foundCount++;
 
-                if (foundCount == 5) {
-                    break;
-                }
+            String searchTerm = item.getSearchTerm();
+            if (searchTerm != null && searchTerm.contains(searchString)) {
+                results.add(item);
             }
         }
         return results;
@@ -40,20 +34,21 @@ public class SearchEngine {
         if (search == null || search.isBlank());
 
 
+
         Searchable bestResult = null;
         int maxCount = 0;
-        for (Searchable item : searchableItems) {
-            if (item == null) {
+        for (Searchable item : items) {
+            if (item == null || item.getSearchTerm() == null) {
                 continue;
             }
-            String searhchTerm = item.getSearchTerm();
+            String searchTermh = item.getSearchTerm();
             int count = 0;
             int index =0;
-            int indexSubString = searhchTerm.indexOf(search);
+            int indexSubString = searchTermh.indexOf(search);
             while (indexSubString != -1) {
                 count++;
                 index = indexSubString + search.length();
-                indexSubString = searhchTerm.indexOf(search,index);
+                indexSubString = searchTermh.indexOf(search,index);
             }
 
             if (count > maxCount) {
