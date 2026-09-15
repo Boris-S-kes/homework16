@@ -12,6 +12,9 @@ import org.Skypro.Skyshop.product.SimpleProduct;
 import org.Skypro.Skyshop.product.FixPriceProduct;
 import org.Skypro.Skyshop.product.DiscountedProduct;
 import java.util.List;
+import java.util.Map;
+
+
 
 
 
@@ -62,16 +65,16 @@ public class App {
         engine.add(discount);
 
 
-        List<Searchable> r1 = engine.search("молоко");
+        Map<String, Searchable> r1 = engine.search("молоко");
         System.out.println(r1);
 
-        List<Searchable> r2 = engine.search("Скидки");
+        Map<String, Searchable> r2 = engine.search("Скидки");
         System.out.println(r2);
 
-        List<Searchable> r3 = engine.search("доставка");
+        Map<String, Searchable> r3 = engine.search("доставка");
         System.out.println(r3);
 
-        List<Searchable> r4 = engine.search("Хлеб");
+        Map<String, Searchable> r4 = engine.search("Хлеб");
         System.out.println(r4);
 
 
@@ -117,9 +120,9 @@ public class App {
             }
         }
         SearchEngine engine2 = new SearchEngine();
-        List<Searchable> results = engine.search("печенье");
+        Map<String, Searchable> results = engine.search("печенье");
         System.out.println(results);
-        for (Searchable result : results) {
+        for (Searchable result : results.values()) {
             System.out.println(result.getStringRepresentation());
         }
 
@@ -137,8 +140,40 @@ public class App {
         }
         System.out.println("корзина после изменений");
         basket.printBasketContent();
+
+
+        Map<String, Searchable> results0 = engine.search("молоко");
+        for (Searchable result : results.values()) {
+            System.out.println(result.getStringRepresentation());
+            Map<String, Searchable> result1 = engine.search("печенье");
+            result1.values().forEach(System.out::println);
+            Map<String, Searchable> result2 = engine.search("подьем");
+            result2.values().forEach(System.out::println);
+            Map<String, Searchable> result3 = engine.search("доставка");
+            result3.values().forEach(System.out::println);
+
+            List<Product> removeProducts0 = basket.removeByName("кофе");
+            if (removeProducts.isEmpty()) {
+                System.out.println("список пуст");
+            } else {
+                for (Product product : removeProducts) {
+                    System.out.println(product);
+                }
+            }
+            basket.printBasketContent();
+        }
+
+        List<Product> notRemove = basket.removeByName("книга");
+        if (notRemove.isEmpty()) {
+            System.out.println("список пуст");
+        }
+
+        }
     }
-}
+
+
+
+
 
 
 

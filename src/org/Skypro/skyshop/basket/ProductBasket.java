@@ -3,39 +3,42 @@ package org.Skypro.Skyshop.basket;
 
 import org.Skypro.Skyshop.product.Product;
 
-import java.util.Iterator;
-import java.util.LinkedList;
 import java.util.List;
+import java.util.Map;
+import java.util.ArrayList;
+import java.util.HashMap;
 
-public class ProductBasket {
-    private final LinkedList <Product> products;
 
-    public ProductBasket () {
-        this.products = new LinkedList<>();
+public class  ProductBasket {
+    private final Map<String, List<Product>> products;
+
+    public ProductBasket() {
+        products = new HashMap<>();
     }
 
 
     public void addProducts(Product product) {
-        products.add(product);
+        products.computeIfAbsent(product.getName(), k -> new ArrayList<>()).add(product);
+
     }
+
     public List<Product> removeByName(String name) {
-        List<Product> removeProducts = new LinkedList<>();
-        Iterator<Product>iterator = products.iterator();
-        while (iterator.hasNext()) {
-            Product product = iterator.next();
-            if (product.getName().equals(name)) {
-                removeProducts.add(product);
-                iterator.remove();
-            }
-        }
-            return removeProducts;
+        List<Product> removeProducts = products.remove(name);
+
+        if (removeProducts == null) {
+            return new ArrayList<>();
         }
 
-        public int getTotalPrice() {
+        return removeProducts;
+    }
+
+    public int getTotalPrice() {
         int totalPrice = 0;
-        for (Product product : products) {
-            totalPrice += product.getPrice();
+        for (List<Product> productList : products.values()) {
+            for (Product product : productList) {
+                totalPrice += product.getPrice();
             }
+        }
 
         return totalPrice;
     }
@@ -45,28 +48,35 @@ public class ProductBasket {
             System.out.println("В корзине пусто");
             return;
         }
-        for (Product product : products) {
-            System.out.println(product);
+        for (List<Product> productList : products.values()) {
+            for (Product product : productList) {
+                System.out.println(product);
+            }
         }
         System.out.println("сумма корзины:" + getTotalPrice());
 
     }
 
     public boolean isProductBasketName(String name) {
-        for (Product product : products) {
-            if (product != null && product.getName().equals(name)) {
-                return true;
-            }
-        }
-        return false;
+        return products.containsKey(name);
+
     }
+
     public int getProductCount() {
-        return products.size();
-    }
-    public void clear() {
-       products.clear();
+        int count = 0;
+        for (List<Product> productList : products.values()) {
+            count += productList.size();
         }
+        return count;
     }
+
+
+    public void clear() {
+        products.clear();
+    }
+}
+
+
 
 
 

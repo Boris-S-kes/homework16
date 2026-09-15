@@ -2,6 +2,8 @@ package org.Skypro.Skyshop.Search;
 
 import java.util.LinkedList;
 import java.util.List;
+import java.util.Map;
+import java.util.TreeMap;
 
 public class SearchEngine {
     private final LinkedList <Searchable> items;
@@ -15,8 +17,8 @@ public class SearchEngine {
         items.add(searchable);
     }
 
-    public List <Searchable> search(String searchString) {
-        List<Searchable> results = new LinkedList<>();
+    public Map < String,Searchable> search(String searchString) {
+        Map< String,Searchable> results = new TreeMap<>();
         for (Searchable item : items) {
             if (item == null) {
                 continue;
@@ -24,7 +26,7 @@ public class SearchEngine {
 
             String searchTerm = item.getSearchTerm();
             if (searchTerm != null && searchTerm.contains(searchString)) {
-                results.add(item);
+                results.put(item.getName(),item);
             }
         }
         return results;
