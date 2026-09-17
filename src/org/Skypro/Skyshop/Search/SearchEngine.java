@@ -1,15 +1,15 @@
 package org.Skypro.Skyshop.Search;
 
-import java.util.LinkedList;
-import java.util.List;
-import java.util.Map;
-import java.util.TreeMap;
+import java.util.HashSet;
+import java.util.Set;
+import java.util.TreeSet;
+
 
 public class SearchEngine {
-    private final LinkedList <Searchable> items;
+    private final Set <Searchable> items;
 
     public SearchEngine(){
-        this.items = new LinkedList<>();
+        this.items = new HashSet<>();
     }
 
 
@@ -17,8 +17,8 @@ public class SearchEngine {
         items.add(searchable);
     }
 
-    public Map < String,Searchable> search(String searchString) {
-        Map< String,Searchable> results = new TreeMap<>();
+    public Set < Searchable> search(String searchString) {
+        Set < Searchable> results = new TreeSet<>(new SearchableComparator());
         for (Searchable item : items) {
             if (item == null) {
                 continue;
@@ -26,7 +26,7 @@ public class SearchEngine {
 
             String searchTerm = item.getSearchTerm();
             if (searchTerm != null && searchTerm.contains(searchString)) {
-                results.put(item.getName(),item);
+                results.add(item);
             }
         }
         return results;
