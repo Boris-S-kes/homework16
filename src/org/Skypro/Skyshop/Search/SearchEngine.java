@@ -18,18 +18,10 @@ public class SearchEngine {
     }
 
     public Set < Searchable> search(String searchString) {
-        Set < Searchable> results = new TreeSet<>(new SearchableComparator());
-        for (Searchable item : items) {
-            if (item == null) {
-                continue;
-            }
+        return items.stream()
+                .filter(item -> item != null && item.getSearchTerm() != null && item.getSearchTerm().contains(searchString))
+                .collect(java.util.stream.Collectors.toCollection(() -> new TreeSet<>(new SearchableComparator())));
 
-            String searchTerm = item.getSearchTerm();
-            if (searchTerm != null && searchTerm.contains(searchString)) {
-                results.add(item);
-            }
-        }
-        return results;
     }
 
     public Searchable searchBestResult(String search) throws BestResultNotFound {

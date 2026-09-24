@@ -17,8 +17,6 @@ import java.util.Map;
 
 
 
-
-
 public class App {
     public static void main(String[] args) {
         ProductBasket basket = new ProductBasket();
@@ -65,16 +63,16 @@ public class App {
         engine.add(discount);
 
 
-        Map<String, Searchable> r1 = engine.search("молоко");
+        java.util.Collection < Searchable> r1 =  engine.search("молоко");
         System.out.println(r1);
 
-        Map<String, Searchable> r2 = engine.search("Скидки");
+        java.util.Collection < Searchable> r2 =  engine.search("Скидки");
         System.out.println(r2);
 
-        Map<String, Searchable> r3 = engine.search("доставка");
+        java.util.Collection <Searchable> r3 = engine.search("доставка");
         System.out.println(r3);
 
-        Map<String, Searchable> r4 = engine.search("Хлеб");
+        java.util.Collection <Searchable> r4 = engine.search("Хлеб");
         System.out.println(r4);
 
 
@@ -120,9 +118,9 @@ public class App {
             }
         }
         SearchEngine engine2 = new SearchEngine();
-        Map<String, Searchable> results = engine.search("печенье");
+        java.util.Collection <Searchable> results = engine.search("печенье");
         System.out.println(results);
-        for (Searchable result : results.values()) {
+        for (Searchable result : results) {
             System.out.println(result.getStringRepresentation());
         }
 
@@ -142,15 +140,15 @@ public class App {
         basket.printBasketContent();
 
 
-        Map<String, Searchable> results0 = engine.search("молоко");
-        for (Searchable result : results.values()) {
+        java.util.Collection <Searchable> results0 = engine.search("молоко");
+        for (Searchable result : results) {
             System.out.println(result.getStringRepresentation());
-            Map<String, Searchable> result1 = engine.search("печенье");
-            result1.values().forEach(System.out::println);
-            Map<String, Searchable> result2 = engine.search("подьем");
-            result2.values().forEach(System.out::println);
-            Map<String, Searchable> result3 = engine.search("доставка");
-            result3.values().forEach(System.out::println);
+            java.util.Collection <Searchable> result1 =  engine.search("печенье");
+            result1.forEach(System.out::println);
+            java.util.Collection <Searchable> result2 =  engine.search("подьем");
+            result2.forEach(System.out::println);
+            java.util.Collection <Searchable> result3 =  engine.search("доставка");
+            result3.forEach(System.out::println);
 
             List<Product> removeProducts0 = basket.removeByName("кофе");
             if (removeProducts.isEmpty()) {

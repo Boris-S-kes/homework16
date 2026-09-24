@@ -7,6 +7,7 @@ import java.util.List;
 import java.util.Map;
 import java.util.ArrayList;
 import java.util.HashMap;
+import java.util.Collection;
 
 
 public class  ProductBasket {
@@ -33,14 +34,11 @@ public class  ProductBasket {
     }
 
     public int getTotalPrice() {
-        int totalPrice = 0;
-        for (List<Product> productList : products.values()) {
-            for (Product product : productList) {
-                totalPrice += product.getPrice();
-            }
-        }
+        return products.values().stream()
+                .flatMap(Collection::stream)
+                .mapToInt(Product::getPrice)
+                .sum();
 
-        return totalPrice;
     }
 
     public void printBasketContent() {
@@ -48,11 +46,14 @@ public class  ProductBasket {
             System.out.println("В корзине пусто");
             return;
         }
-        for (List<Product> productList : products.values()) {
-            for (Product product : productList) {
-                System.out.println(product);
-            }
-        }
+
+        products.values().stream()
+                .flatMap(Collection::stream)
+                .forEach(System.out::println);
+
+
+
+
         System.out.println("сумма корзины:" + getTotalPrice());
 
     }
@@ -63,11 +64,9 @@ public class  ProductBasket {
     }
 
     public int getProductCount() {
-        int count = 0;
-        for (List<Product> productList : products.values()) {
-            count += productList.size();
-        }
-        return count;
+        return products.values().stream()
+                .mapToInt(List::size)
+                .sum();
     }
 
 
