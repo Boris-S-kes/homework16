@@ -8,6 +8,7 @@ import java.util.Map;
 import java.util.ArrayList;
 import java.util.HashMap;
 import java.util.Collection;
+import java.util.function.Predicate;
 
 
 public class  ProductBasket {
@@ -68,6 +69,12 @@ public class  ProductBasket {
                 .mapToInt(List::size)
                 .sum();
     }
+public long getSpecialCount(Predicate<Product> special) {
+ return products.values().stream()
+         .flatMap(Collection::stream)
+         .filter(special)
+         .count();
+}
 
 
     public void clear() {

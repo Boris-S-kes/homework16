@@ -165,7 +165,6 @@ public class App {
         if (notRemove.isEmpty()) {
             System.out.println("список пуст");
         }
-
         }
     }
 
